@@ -623,8 +623,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 'images/a1.jpg',
                 'images/a2.jpg',
                 'images/a3.jpg',
-                'images/a4.png',
-                'images/a5.jpeg'
+                'images/a4.jpg',
+                'images/a5.jpg'
             ]
         },
         // Hobby (第二张图片)
@@ -649,8 +649,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 'images/c4.jpg',
                 'images/c5.jpg',
                 'images/c6.jpg',
-                'images/c7.jpg',
-                'images/c8.png'
+                'images/c7.jpg'
          
             ]
         },
@@ -679,13 +678,13 @@ document.addEventListener('DOMContentLoaded', function() {
             title: 'Adobe Design - Gallery',
             layout: 'grid-4',
             images: [
-                'images/p1.png',
-                'images/pp2.png',
+                'images/p1.jpg',
+                'images/pp2.jpg',
                 'images/p3.jpg',
-                'images/p2.png',
-                'images/pp4.jpeg',
-                'images/pp5.jpeg',
-                'images/pp6.jpeg'
+                'images/p2.jpg',
+                'images/pp4.jpg',
+                'images/pp5.jpg',
+                'images/pp6.jpg'
             ]
         },
         // Hand drawing
@@ -693,10 +692,10 @@ document.addEventListener('DOMContentLoaded', function() {
             title: 'Hand Drawing - Gallery',
             layout: 'grid-4',
             images: [
-                'images/kk1.jpeg',
-                'images/kk2.jpeg',
-                'images/p6.jpeg',
-                'images/p5.jpeg'
+                'images/kk1.jpg',
+                'images/kk2.jpg',
+                'images/p6.jpg',
+                'images/p5.jpg'
             ]
         },
         // Digital Drawing
@@ -704,12 +703,12 @@ document.addEventListener('DOMContentLoaded', function() {
             title: 'Digital Drawing - Gallery',
             layout: 'grid-3',
             images: [
-                'images/k1.jpeg',
-                'images/k2.jpeg',
-                'images/k3.jpeg',
-                'images/k4.jpeg',
-                'images/k5.jpeg',
-                'images/k6.jpeg'
+                'images/k1.jpg',
+                'images/k2.jpg',
+                'images/k3.jpg',
+                'images/k4.jpg',
+                'images/k5.jpg',
+                'images/k6.jpg'
             ]
         }
     };
@@ -750,117 +749,4 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     
     // 为 Portfolio See More 按钮添加点击事件 - 打开模态框
-    const seeMoreBtns = document.querySelectorAll('.see-more-btn');
-    seeMoreBtns.forEach(btn => {
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const galleryId = btn.getAttribute('data-gallery');
-            if (galleryId) {
-                openPortfolioGallery(galleryId);
-            }
-        });
-    });
-    
-    // 打开 Portfolio Gallery 模态框
-    function openPortfolioGallery(galleryId) {
-        const data = portfolioGalleryData[galleryId];
-        if (!data) return;
-
-        modalTitle.textContent = data.title;
-        galleryGrid.className = 'gallery-grid ' + data.layout;
-        galleryGrid.innerHTML = '';
-
-        data.images.forEach((imgSrc, imgIndex) => {
-            const item = document.createElement('div');
-            item.className = 'gallery-item';
-            item.innerHTML = `<img src="${imgSrc}" alt="Photo ${imgIndex + 1}" loading="lazy">`;
-            item.addEventListener('click', () => openLightbox(data.images, imgIndex));
-            galleryGrid.appendChild(item);
-        });
-
-        galleryModal.classList.add('active');
-        document.body.style.overflow = 'hidden';
-    }
-
-    // 关闭按钮事件
-    modalClose.addEventListener('click', closeGalleryModal);
-
-    // 点击模态框背景关闭
-    galleryModal.addEventListener('click', (e) => {
-        if (e.target === galleryModal) {
-            closeGalleryModal();
-        }
-    });
-
-    // ESC键关闭模态框
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            if (lightbox.classList.contains('active')) {
-                closeLightbox();
-            } else if (galleryModal.classList.contains('active')) {
-                closeGalleryModal();
-            }
-        }
-    });
-
-    // ========== Lightbox for individual images ==========
-    const lightbox = document.createElement('div');
-    lightbox.className = 'lightbox';
-    lightbox.innerHTML = `
-        <span class="lightbox-close">&times;</span>
-        <span class="lightbox-nav lightbox-prev"><i class="fas fa-chevron-left"></i></span>
-        <img src="" alt="Lightbox Image">
-        <span class="lightbox-nav lightbox-next"><i class="fas fa-chevron-right"></i></span>
-    `;
-    document.body.appendChild(lightbox);
-
-    const lightboxImg = lightbox.querySelector('img');
-    const lightboxClose = lightbox.querySelector('.lightbox-close');
-    const lightboxPrev = lightbox.querySelector('.lightbox-prev');
-    const lightboxNext = lightbox.querySelector('.lightbox-next');
-    let currentImages = [];
-    let currentIndex = 0;
-
-    function openLightbox(images, index) {
-        currentImages = images;
-        currentIndex = index;
-        lightboxImg.src = images[index];
-        lightbox.classList.add('active');
-    }
-
-    function closeLightbox() {
-        lightbox.classList.remove('active');
-    }
-
-    function showPrevImage() {
-        currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
-        lightboxImg.src = currentImages[currentIndex];
-    }
-
-    function showNextImage() {
-        currentIndex = (currentIndex + 1) % currentImages.length;
-        lightboxImg.src = currentImages[currentIndex];
-    }
-
-    lightboxClose.addEventListener('click', closeLightbox);
-    lightboxPrev.addEventListener('click', showPrevImage);
-    lightboxNext.addEventListener('click', showNextImage);
-
-    // 点击lightbox背景关闭
-    lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) {
-            closeLightbox();
-        }
-    });
-
-    // 键盘导航
-    document.addEventListener('keydown', (e) => {
-        if (!lightbox.classList.contains('active')) return;
-        
-        if (e.key === 'ArrowLeft') {
-            showPrevImage();
-        } else if (e.key === 'ArrowRight') {
-            showNextImage();
-        }
-    });
-});
+    const seeMoreBtns = document.querySelectorAll('.
