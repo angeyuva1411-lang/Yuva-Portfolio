@@ -640,7 +640,7 @@ document.addEventListener('DOMContentLoaded', function() {
         },
         // Travel (第三张图片)
         2: {
-            title: 'assignment mndrandom - More photos',
+            title: 'Random - More photos',
             layout: 'grid-4',
             images: [
                 'images/c1.jpg',
