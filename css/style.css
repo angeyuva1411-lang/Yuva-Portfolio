@@ -1759,3 +1759,158 @@ body.dark .section::before {
     position: relative;
     z-index: 1;
 }
+
+
+/*  LAYOUT FIX ONLY */
+@media (max-width: 768px) {
+
+    /* Prevent sections from being forced into phone screen height */
+    .section {
+        height: auto;
+        min-height: 100vh;
+        padding: 90px 0 50px;
+        overflow: visible;
+    }
+
+    /* Home/Profile section */
+    .home-section {
+        height: auto;
+        min-height: 100vh;
+        padding-top: 100px;
+        padding-bottom: 40px;
+    }
+
+    .home-content {
+        gap: 30px;
+    }
+
+    .home-left,
+    .home-right {
+        width: 100%;
+        flex: none;
+    }
+
+    /* Profile card */
+    .profile-card {
+        width: 100%;
+        padding: 22px 18px;
+        transform: none !important;
+    }
+
+    .avatar-container {
+        width: 120px;
+        height: 120px;
+    }
+
+    .name {
+        font-size: 1.6rem;
+    }
+
+    .title {
+        font-size: 0.95rem;
+    }
+
+    .contact-info p {
+        font-size: 0.85rem;
+        flex-wrap: wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .social-links {
+        gap: 12px;
+    }
+
+    .social-links a {
+        width: 42px;
+        height: 42px;
+    }
+
+    /* Welcome section */
+    .welcome-content {
+        padding: 0;
+        text-align: center;
+    }
+
+    .welcome-title {
+        font-size: 2rem;
+        line-height: 1.3;
+        overflow-wrap: break-word;
+    }
+
+    .welcome-subtitle {
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    .welcome-text {
+        font-size: 1rem;
+        line-height: 1.8;
+        max-width: 100%;
+        margin-left: auto;
+        margin-right: auto;
+        overflow-wrap: break-word;
+    }
+
+    .welcome-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .welcome-actions .btn {
+        max-width: 100%;
+    }
+
+    /* Container spacing */
+    .container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    /* Avoid fixed scroll indicator overlapping content */
+    .scroll-indicator {
+        display: none;
+    }
+
+    /* About section */
+    .about-text {
+        padding: 50px 20px;
+        font-size: 1rem;
+        line-height: 2;
+    }
+
+    .corner-decoration {
+        width: 55px;
+        height: 55px;
+    }
+
+    /* Contact section */
+    .contact-info,
+    .contact-form {
+        min-width: 0;
+        width: 100%;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        width: 100%;
+    }
+
+    /* Gallery modal */
+    .modal-content {
+        width: 95%;
+        max-width: 95%;
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+
+    /* Prevent images from overflowing */
+    img {
+        max-width: 100%;
+    }
+}
