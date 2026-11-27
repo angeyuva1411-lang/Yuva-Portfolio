@@ -1,5 +1,5 @@
 /* CSS Reset & Base Styles */
-- {
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -1680,3 +1680,6 @@ body.dark .section::before {
     transform: translateY(-50%);
     font-size: 2rem;
     color
+```[cite: 1]
+
+Are you seeing the background image (`bg.jpg`) and the updated gallery photos now?
