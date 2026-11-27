@@ -623,8 +623,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 'images/a1.jpg',
                 'images/a2.jpg',
                 'images/a3.jpg',
-                'images/a4.png',
-                'images/a5.jpeg'
+                'images/a4.jpg',
+                'images/a5.jpg'
             ]
         },
         // Hobby (第二张图片)
@@ -650,7 +650,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 'images/c5.jpg',
                 'images/c6.jpg',
                 'images/c7.jpg',
-                'images/c8.png'
+                'images/c8.jpg'
          
             ]
         },
@@ -679,13 +679,13 @@ document.addEventListener('DOMContentLoaded', function() {
             title: 'Adobe Design - Gallery',
             layout: 'grid-4',
             images: [
-                'images/p1.png',
-                'images/pp2.png',
+                'images/p1.jpg',
+                'images/pp2.jpg',
                 'images/p3.jpg',
-                'images/p2.png',
-                'images/pp4.jpeg',
-                'images/pp5.jpeg',
-                'images/pp6.jpeg'
+                'images/p2.jpg',
+                'images/pp4.jpg',
+                'images/pp5.jpg',
+                'images/pp6.jpg'
             ]
         },
         // Hand drawing
@@ -693,10 +693,10 @@ document.addEventListener('DOMContentLoaded', function() {
             title: 'Hand Drawing - Gallery',
             layout: 'grid-4',
             images: [
-                'images/kk1.jpeg',
-                'images/kk2.jpeg',
-                'images/p6.jpeg',
-                'images/p5.jpeg'
+                'images/kk1.jpg',
+                'images/kk2.jpg',
+                'images/p6.jpg',
+                'images/p5.jpg'
             ]
         },
         // Digital Drawing
@@ -704,12 +704,12 @@ document.addEventListener('DOMContentLoaded', function() {
             title: 'Digital Drawing - Gallery',
             layout: 'grid-3',
             images: [
-                'images/k1.jpeg',
-                'images/k2.jpeg',
-                'images/k3.jpeg',
-                'images/k4.jpeg',
-                'images/k5.jpeg',
-                'images/k6.jpeg'
+                'images/k1.jpg',
+                'images/k2.jpg',
+                'images/k3.jpg',
+                'images/k4.jpg',
+                'images/k5.jpg',
+                'images/k6.jpg'
             ]
         }
     };
