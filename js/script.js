@@ -633,9 +633,9 @@ document.addEventListener('DOMContentLoaded', function() {
             layout: 'grid-4',
             images: [
                 'images/t2.jpg',
-                'images/b2.jpg',
                 'images/b3.jpg',
-                'images/b4.jpg'
+                'images/b4.jpg',
+                'images/t3.jpg'
             ]
         },
         // Travel (第三张图片)
@@ -644,13 +644,13 @@ document.addEventListener('DOMContentLoaded', function() {
             layout: 'grid-4',
             images: [
                 'images/c1.jpg',
-                'images/t3.jpg',
+                'images/t1.jpg',
                 'images/c3.jpg',
                 'images/c4.jpg',
                 'images/c5.jpg',
                 'images/c6.jpg',
                 'images/c7.jpg',
-                'images/c8.jpg'
+                'images/t4.jpg'
          
             ]
         },
