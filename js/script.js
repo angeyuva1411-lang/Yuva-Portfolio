@@ -189,7 +189,7 @@ document.addEventListener('DOMContentLoaded', function() {
         sections.forEach(section => {
             const sectionTop = section.offsetTop;
             const sectionHeight = section.clientHeight;
-            if (scrollY >= sectionTop - 200) {
+            if (window.scrollY >= sectionTop - 200) {
                 current = section.getAttribute('id');
             }
         });
@@ -359,8 +359,6 @@ document.addEventListener('DOMContentLoaded', function() {
             });
         });
     }
-    
-
     
     // ========== 视差滚动效果 ==========
     const parallaxElements = document.querySelectorAll('.corner-decoration');
@@ -650,7 +648,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 'images/c5.jpg',
                 'images/c6.jpg',
                 'images/c7.jpg'
-         
             ]
         },
         // Event (第四张图片) - 一行三张，两行
@@ -665,8 +662,6 @@ document.addEventListener('DOMContentLoaded', function() {
                 'images/d5.jpg',
                 'images/d6.jpg',
                 'images/d7.jpg'
-
-
             ]
         }
     };
@@ -749,4 +744,117 @@ document.addEventListener('DOMContentLoaded', function() {
     });
     
     // 为 Portfolio See More 按钮添加点击事件 - 打开模态框
-    const seeMoreBtns = document.querySelectorAll('.
+    const seeMoreBtns = document.querySelectorAll('.see-more-btn');
+    seeMoreBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const galleryId = btn.getAttribute('data-gallery');
+            if (galleryId) {
+                openPortfolioGallery(galleryId);
+            }
+        });
+    });
+    
+    // 打开 Portfolio Gallery 模态框
+    function openPortfolioGallery(galleryId) {
+        const data = portfolioGalleryData[galleryId];
+        if (!data) return;
+
+        modalTitle.textContent = data.title;
+        galleryGrid.className = 'gallery-grid ' + data.layout;
+        galleryGrid.innerHTML = '';
+
+        data.images.forEach((imgSrc, imgIndex) => {
+            const item = document.createElement('div');
+            item.className = 'gallery-item';
+            item.innerHTML = `<img src="${imgSrc}" alt="Photo ${imgIndex + 1}" loading="lazy">`;
+            item.addEventListener('click', () => openLightbox(data.images, imgIndex));
+            galleryGrid.appendChild(item);
+        });
+
+        galleryModal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    // 关闭按钮事件
+    modalClose.addEventListener('click', closeGalleryModal);
+
+    // 点击模态框背景关闭
+    galleryModal.addEventListener('click', (e) => {
+        if (e.target === galleryModal) {
+            closeGalleryModal();
+        }
+    });
+
+    // ESC键关闭模态框
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            if (lightbox.classList.contains('active')) {
+                closeLightbox();
+            } else if (galleryModal.classList.contains('active')) {
+                closeGalleryModal();
+            }
+        }
+    });
+
+    // ========== Lightbox for individual images ==========
+    const lightbox = document.createElement('div');
+    lightbox.className = 'lightbox';
+    lightbox.innerHTML = `
+        <span class="lightbox-close">&times;</span>
+        <span class="lightbox-nav lightbox-prev"><i class="fas fa-chevron-left"></i></span>
+        <img src="" alt="Lightbox Image">
+        <span class="lightbox-nav lightbox-next"><i class="fas fa-chevron-right"></i></span>
+    `;
+    document.body.appendChild(lightbox);
+
+    const lightboxImg = lightbox.querySelector('img');
+    const lightboxClose = lightbox.querySelector('.lightbox-close');
+    const lightboxPrev = lightbox.querySelector('.lightbox-prev');
+    const lightboxNext = lightbox.querySelector('.lightbox-next');
+    let currentImages = [];
+    let currentIndex = 0;
+
+    function openLightbox(images, index) {
+        currentImages = images;
+        currentIndex = index;
+        lightboxImg.src = images[index];
+        lightbox.classList.add('active');
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove('active');
+    }
+
+    function showPrevImage() {
+        currentIndex = (currentIndex - 1 + currentImages.length) % currentImages.length;
+        lightboxImg.src = currentImages[currentIndex];
+    }
+
+    function showNextImage() {
+        currentIndex = (currentIndex + 1) % currentImages.length;
+        lightboxImg.src = currentImages[currentIndex];
+    }
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxPrev.addEventListener('click', showPrevImage);
+    lightboxNext.addEventListener('click', showNextImage);
+
+    // 点击lightbox背景关闭
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+    // 键盘导航
+    document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('active')) return;
+        
+        if (e.key === 'ArrowLeft') {
+            showPrevImage();
+        } else if (e.key === 'ArrowRight') {
+            showNextImage();
+        }
+    });
+});
