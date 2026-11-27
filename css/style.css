@@ -1914,3 +1914,362 @@ body.dark .section::before {
         max-width: 100%;
     }
 }
+
+
+/* ==========================================
+   MOBILE RESPONSIVE FIX
+   ========================================== */
+
+@media screen and (max-width: 768px) {
+
+    /* General mobile settings */
+    html {
+        scroll-snap-type: none;
+        scroll-behavior: smooth;
+    }
+
+    body {
+        overflow-x: hidden;
+        background-attachment: scroll;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 18px;
+    }
+
+    /* Fix section height and scrolling */
+    .section {
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        padding: 85px 0 50px;
+        display: flex;
+        align-items: center;
+        overflow: visible;
+        scroll-snap-align: none;
+
+        /* Avoid content disappearing on mobile */
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .section .container,
+    .section .profile-card,
+    .section .welcome-content {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    /* HOME SECTION */
+    .home-section {
+        min-height: auto;
+        padding-top: 90px;
+        padding-bottom: 50px;
+    }
+
+    .home-content {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 35px;
+        align-items: stretch;
+    }
+
+    .home-left,
+    .home-right {
+        width: 100%;
+        flex: none;
+        min-width: 0;
+    }
+
+    /* PROFILE CARD */
+    .profile-card {
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto;
+        padding: 28px 20px;
+        border-radius: 20px;
+        transform: none !important;
+    }
+
+    .avatar-container {
+        width: 145px;
+        height: 145px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        overflow: hidden;
+        display: block;
+    }
+
+    .avatar {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        visibility: visible;
+    }
+
+    .name {
+        font-size: 1.65rem;
+        line-height: 1.4;
+    }
+
+    .title {
+        font-size: 1rem;
+    }
+
+    .contact-info p {
+        font-size: 0.9rem;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+
+    .social-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    /* WELCOME CONTENT */
+    .welcome-content {
+        width: 100%;
+        padding: 0;
+        text-align: center;
+    }
+
+    .welcome-title {
+        font-size: clamp(1.8rem, 7vw, 2.5rem);
+        line-height: 1.3;
+        overflow-wrap: break-word;
+    }
+
+    .welcome-subtitle {
+        font-size: 1.1rem;
+        line-height: 1.6;
+    }
+
+    .welcome-text {
+        width: 100%;
+        max-width: 100%;
+        font-size: 0.98rem;
+        line-height: 1.8;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+
+    .welcome-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    /* ABOUT SECTION */
+    .about-content {
+        gap: 20px;
+    }
+
+    .about-text {
+        width: 100%;
+        padding: 40px 15px;
+        font-size: 1rem;
+        line-height: 1.9;
+        text-indent: 1em;
+    }
+
+    .corner-decoration {
+        width: 45px;
+        height: 45px;
+    }
+
+    /* MY LIFE GALLERY */
+    .accordion-gallery {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+        gap: 15px;
+    }
+
+    .accordion-item,
+    .accordion-item.active,
+    .accordion-item:hover {
+        flex: none;
+        width: 100%;
+        height: 230px;
+    }
+
+    .accordion-gallery:hover .accordion-item:not(:hover) {
+        flex: none;
+    }
+
+    .accordion-content {
+        transform: translateY(0);
+        padding: 18px;
+    }
+
+    /* PORTFOLIO SECTION */
+    .portfolio-section {
+        width: 100%;
+        height: auto;
+        min-height: auto;
+        padding: 90px 0 60px;
+        display: block;
+    }
+
+    .portfolio-stack {
+        position: relative;
+        top: auto;
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .portfolio-card {
+        position: relative !important;
+        width: 100%;
+        height: auto;
+        left: auto;
+        top: auto;
+        margin: 0 !important;
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .portfolio-card:hover {
+        transform: none !important;
+    }
+
+    .card-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 12px;
+        padding: 20px 15px;
+    }
+
+    .card-title h3 {
+        font-size: 1.2rem;
+    }
+
+    .card-images {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 12px;
+        max-height: none;
+    }
+
+    .image-large {
+        grid-column: span 2;
+        grid-row: auto;
+        height: 220px;
+    }
+
+    .image-small-group {
+        display: contents;
+    }
+
+    .image-small-group img {
+        width: 100%;
+        height: 130px;
+        border-radius: 10px;
+    }
+
+    .portfolio-spacer {
+        display: none;
+    }
+
+    /* CONTACT SECTION */
+    .contact-content {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 30px;
+    }
+
+    .contact-info,
+    .contact-form {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+        width: 100%;
+    }
+
+    /* GALLERY MODAL */
+    .modal-content {
+        width: 94%;
+        max-width: 94%;
+        padding: 20px;
+        max-height: 85vh;
+        overflow-y: auto;
+    }
+
+    .gallery-grid.grid-3,
+    .gallery-grid.grid-4,
+    .gallery-grid.grid-5,
+    .gallery-grid.grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Smaller navigation */
+    .navbar .container {
+        padding: 12px 18px;
+    }
+
+    .logo {
+        font-size: 1.4rem;
+    }
+
+    /* Disable desktop-only cursor effect */
+    .cursor-glow {
+        display: none;
+    }
+
+    /* Background and images */
+    img {
+        max-width: 100%;
+    }
+}
+
+/* EXTRA SMALL PHONES */
+@media screen and (max-width: 380px) {
+
+    .profile-card {
+        padding: 22px 15px;
+    }
+
+    .name {
+        font-size: 1.4rem;
+    }
+
+    .welcome-title {
+        font-size: 1.75rem;
+    }
+
+    .welcome-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .social-links {
+        gap: 10px;
+    }
+
+    .social-links a {
+        width: 40px;
+        height: 40px;
+    }
+}
+
